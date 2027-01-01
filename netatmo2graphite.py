@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2021-2026, Stéphane Brunner
+# Copyright (c) 2021-2027, Stéphane Brunner
 
 """Get the data on Netatmo website and set the the Graphyte."""
 
