@@ -113,7 +113,7 @@ def process(state: dict[str, int], authorization: lnetatmo.ClientAuth) -> None:
                                 key,
                                 float(os.environ.get("DAEMON_DEFAULT_TIMESTAMP", "0")),
                             ),
-                            tz=dt.timezone.utc,
+                            tz=dt.UTC,
                         ),
                     )
                     measures = weather_data.getMeasure(
@@ -141,8 +141,8 @@ def process(state: dict[str, int], authorization: lnetatmo.ClientAuth) -> None:
                         ):
                             LOG.info(
                                 "Ignore from date: %r, current: %r, diff: %f",
-                                dt.datetime.fromtimestamp(time_int, tz=dt.timezone.utc),
-                                dt.datetime.fromtimestamp(state[key], tz=dt.timezone.utc),
+                                dt.datetime.fromtimestamp(time_int, tz=dt.UTC),
+                                dt.datetime.fromtimestamp(state[key], tz=dt.UTC),
                                 time_int - state[key],
                             )
                             state[key] += int(os.environ.get("DAEMON_PROCESS_ADD_ON_IGNORE_SECONDS", "3600"))
@@ -160,7 +160,7 @@ def process(state: dict[str, int], authorization: lnetatmo.ClientAuth) -> None:
                     LOG.debug(
                         "Save state %s: %r",
                         key,
-                        dt.datetime.fromtimestamp(time_int, tz=dt.timezone.utc),
+                        dt.datetime.fromtimestamp(time_int, tz=dt.UTC),
                     )
 
                     state_path = Path("/etc/netatmo2graphite/state.json")
