@@ -1,0 +1,15 @@
+# Ignore the Trivy findings that are accepted for this repository, see:
+# https://trivy.dev/latest/docs/configuration/filtering/#trivyignoreyaml
+misconfigurations:
+  # The image is built and run privately at home to poll the Netatmo API, it is
+  # not published and not exposed to untrusted input.
+  - id: DS-0002
+    statement: Private personal tooling image, not published, running as root is accepted
+    paths:
+      - Dockerfile
+  # The NETATMO_CLIENT_* envs hold placeholder default values, the real credentials
+  # are given at runtime, there is no secret in the image.
+  - id: DS-0031
+    statement: The envs hold placeholder default values, not secrets
+    paths:
+      - Dockerfile
